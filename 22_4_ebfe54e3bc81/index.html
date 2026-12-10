@@ -80,6 +80,8 @@ td.q2{width:42%}
     <div class="grid" id="cook"></div>
   </section>
 
+  <section><div class="sechead"><span class="tag">Правки</span><h2>Правки и комментарии</h2></div><div class="grid" id="edits"></div></section>
+
   <section class="copybar" id="sendbar"><button class="btn" id="sendBtn" type="button">Готово</button></section>
 
   <p class="note">Если продукт на кадре не тот, что мы предположили, просто напишите, что это.</p>
@@ -120,6 +122,14 @@ KNOWN.forEach(([roll,name],i)=>{ if(roll!==ROLL) return;
   const lab=el('label','q','Время готовки, температура, что ещё указать');lab.htmlFor='a_'+id;b.appendChild(lab);
   const ta=document.createElement('textarea');ta.id='a_'+id;ta.rows=4;ta.placeholder='Например: запекать 20 минут при 200 °C';b.appendChild(ta);
   c.appendChild(b);document.getElementById('cook').appendChild(c);
+  fields.set(id,{el:ta});
+}
+{
+  const id='edits_'+ROLL;
+  const c=el('article','card');const b=el('div','cbody');
+  const lab=el('label','q','Правки по ролику, замечания, пожелания');lab.htmlFor='a_'+id;b.appendChild(lab);
+  const ta=document.createElement('textarea');ta.id='a_'+id;ta.rows=5;ta.placeholder='Например: на 2:15 убрать паузу, в конце показать блюдо дольше';b.appendChild(ta);
+  c.appendChild(b);document.getElementById('edits').appendChild(c);
   fields.set(id,{el:ta});
 }
 const LIMIT=4096;
