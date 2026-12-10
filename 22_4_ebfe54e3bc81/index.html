@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Ингредиенты 22_4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600&display=swap">
+<style>
+/* Лист заготовок на кухне: тёплая бумага, оливковый акцент, карточки-продукты в сетке */
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --fg:#23261f; --muted:#6b6f62; --line:#e2dfd4;
+  --accent:#5e7a3a; --accent-soft:#e7eedc; --ok:#2f7a4a; --warn:#a2611a;
+  --display:"Unbounded", "Manrope", system-ui, sans-serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#171915; --card:#21241e; --fg:#ecebe4; --muted:#a3a698; --line:#34382f;
+  --accent:#9fc06f; --accent-soft:#2b3424; --ok:#6fc28d; --warn:#e0a35a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171915; --card:#21241e; --fg:#ecebe4; --muted:#a3a698; --line:#34382f;
+  --accent:#9fc06f; --accent-soft:#2b3424; --ok:#6fc28d; --warn:#e0a35a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(22px,4vw,30px);line-height:1.2;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:18px;margin:0}
+.lead{color:var(--muted);max-width:65ch;margin:6px 0 0}
+.status{font-size:13px;color:var(--muted)}
+.status b{color:var(--fg)}
+section{display:flex;flex-direction:column;gap:14px}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tag{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--accent-soft)}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.guess{margin:0}
+.guess span{color:var(--muted)}
+.q{font-weight:700;margin:0}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.saved{font-size:12px;min-height:1.2em;color:var(--muted)}
+.saved.ok{color:var(--ok)} .saved.err{color:var(--warn)}
+.known{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:420px}
+td,th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:none}
+td.q2{width:42%}
+.note{background:var(--accent-soft);border-radius:10px;padding:12px 14px}
+.copybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:700;color:var(--card);background:var(--accent);border:none;border-radius:8px;padding:10px 16px;cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#copyOut{width:100%;min-height:6em}
+.banner{border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:10px 14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Ингредиенты ролика 22_4</h1>
+    <p class="lead">Рецептов у этих роликов нет, и часть продуктов по кадрам не определить. Под каждым кадром напишите, что это и сколько. Когда закончите — нажмите «Готово» внизу, ответы придут нам в Телеграм.</p>
+    <p class="status" id="status"></p>
+  </header>
+  <div class="banner" id="banner" hidden></div>
+
+  <section id="s22_4">
+    <div class="sechead"><span class="tag">Ролик 22_4</span><h2>Куриные голени в сливочно-грибном соусе с сыром и картофельное пюре с моцареллой</h2></div>
+    <div class="grid" id="g22_4"></div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="tag">Уже опознали</span><h2>Проверьте и, если знаете, укажите количество</h2></div>
+    <div class="known"><table><thead><tr><th>Ролик</th><th>Продукт</th><th>Количество или поправка</th></tr></thead><tbody id="known"></tbody></table></div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="tag">Время и прочее</span><h2>Время готовки и всё, что ещё важно</h2></div>
+    <div class="grid" id="cook"></div>
+  </section>
+
+  <section class="copybar" id="sendbar"><button class="btn" id="sendBtn" type="button">Готово</button></section>
+
+  <p class="note">Если продукт на кадре не тот, что мы предположили, просто напишите, что это.</p>
+</div>
+
+
+<script>
+const UNKNOWN = [{"id": "22_4_01", "roll": "22_4", "img": "img/22_4_01.jpg", "guess": "куриные голени, в деревянной миске", "q": "Сколько штук голеней?"}, {"id": "22_4_02", "roll": "22_4", "img": "img/22_4_02.jpg", "guess": "красный порошок в деревянной пиале — паприка", "q": "Это паприка (копчёная или сладкая)? Сколько?"}, {"id": "22_4_03", "roll": "22_4", "img": "img/22_4_03.jpg", "guess": "веточки зелени в белой пиале — тимьян (такие же веточки идут в молоко вместе с чесноком)", "q": "Это тимьян? Сколько веточек или грамм (для голеней и для молока отдельно)?"}, {"id": "22_4_04", "roll": "22_4", "img": "img/22_4_04.jpg", "guess": "белый порошок в деревянной пиале — мука (может быть крахмал)", "q": "Мука или крахмал? Сколько?"}, {"id": "22_4_05", "roll": "22_4", "img": "img/22_4_05.jpg", "guess": "светлая жидкость из тёмной бутылки в сковороду с грибами — белое вино", "q": "Какое вино (сухое белое?) и сколько?"}, {"id": "22_4_06", "roll": "22_4", "img": "img/22_4_06.jpg", "guess": "мутная коричневатая жидкость в стеклянном кувшине — бульон", "q": "Какой бульон (куриный?) и сколько мл?"}, {"id": "22_4_07", "roll": "22_4", "img": "img/22_4_07.jpg", "guess": "белая жидкость в высоком рифлёном стакане, идёт в соус к голеням — сливки", "q": "Это сливки или молоко? Какой жирности и сколько?"}, {"id": "22_4_08", "roll": "22_4", "img": "img/22_4_08.jpg", "guess": "белая жидкость в низком рифлёном стакане, идёт в кастрюлю с чесноком и тимьяном для пюре — молоко (может быть сливки)", "q": "Это молоко или сливки? Сколько?"}, {"id": "22_4_09", "roll": "22_4", "img": "img/22_4_09.jpg", "guess": "твёрдый жёлтый сыр, тёрка — пармезан", "q": "Какой сыр (пармезан?) и сколько грамм?"}, {"id": "22_4_10", "roll": "22_4", "img": "img/22_4_10.jpg", "guess": "белый гладкий шар в пиале — моцарелла (потом тёрка в пюре)", "q": "Это моцарелла? Сколько грамм?"}, {"id": "22_4_11", "roll": "22_4", "img": "img/22_4_11.jpg", "guess": "коричневый молотый порошок из стеклянной баночки в пюре — мускатный орех (может быть молотый перец)", "q": "Что за специя и сколько (щепотка)?"}, {"id": "22_4_12", "roll": "22_4", "img": "img/22_4_12.jpg", "guess": "шампиньоны в деревянной миске — одна миска на две нарезки (пластинками и кубиком)", "q": "Сколько шампиньонов всего, штук или грамм (обе нарезки вместе)?"}];
+const KNOWN = [["22_4", "растительное масло (для голеней)"], ["22_4", "сливочное масло (к голеням и в пюре)"], ["22_4", "соль (мельница — голени, шампиньоны; из солонки — в воду для картофеля)"], ["22_4", "чёрный перец (мельница — голени, шампиньоны)"], ["22_4", "репчатый лук (1 луковица)"], ["22_4", "чеснок для шампиньонов (3 зубчика)"], ["22_4", "чеснок для молока (2 зубчика)"], ["22_4", "картофель очищенный (6 шт., режут пополам)"], ["22_4", "вода (для варки картофеля)"], ["22_4", "зелёный лук (пучок, нарезка колечками, для подачи)"]];
+const ROLL='22_4';
+const tg = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? Telegram.WebApp : null;
+const fields = new Map();
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+let n=0;
+for (const it of UNKNOWN.filter(x=>x.roll===ROLL)){
+  n++;
+  const c=el('article','card');
+  const img=document.createElement('img');img.src=it.img;img.alt=it.guess;img.loading='lazy';c.appendChild(img);
+  const b=el('div','cbody');
+  const g=el('p','guess');g.appendChild(el('span',null,'Наша догадка: '));g.appendChild(document.createTextNode(it.guess));b.appendChild(g);
+  const lab=el('label','q',it.q);lab.htmlFor='a_'+it.id;b.appendChild(lab);
+  const ta=document.createElement('textarea');ta.id='a_'+it.id;ta.rows=2;ta.placeholder='Например: куриные голени, 6 шт.';b.appendChild(ta);
+  c.appendChild(b);document.getElementById('g'+it.roll).appendChild(c);
+  fields.set(it.id,{el:ta});
+}
+KNOWN.forEach(([roll,name],i)=>{ if(roll!==ROLL) return;
+  const id='k_'+roll+'_'+String(i).padStart(2,'0');
+  const tr=document.createElement('tr');
+  tr.appendChild(el('td',null,roll));tr.appendChild(el('td',null,name));
+  const td=el('td','q2');const inp=document.createElement('input');inp.type='text';inp.id='a_'+id;inp.placeholder='сколько или «не то»';inp.setAttribute('aria-label','Количество: '+name);
+  td.appendChild(inp);tr.appendChild(td);document.getElementById('known').appendChild(tr);
+  fields.set(id,{el:inp});
+});
+{
+  const id='cook_'+ROLL;
+  const c=el('article','card');const b=el('div','cbody');
+  const lab=el('label','q','Время готовки, температура, что ещё указать');lab.htmlFor='a_'+id;b.appendChild(lab);
+  const ta=document.createElement('textarea');ta.id='a_'+id;ta.rows=4;ta.placeholder='Например: запекать 20 минут при 200 °C';b.appendChild(ta);
+  c.appendChild(b);document.getElementById('cook').appendChild(c);
+  fields.set(id,{el:ta});
+}
+const LIMIT=4096;
+function collect(){const a={};for(const [id,f] of fields){const v=f.el.value.trim();if(v)a[id]=v}return {r:ROLL,a}}
+function setStatus(){
+  const d=collect();const k=Object.keys(d.a).length;
+  const s=document.getElementById('status');s.textContent='';
+  s.appendChild(document.createTextNode('Заполнено: '));s.appendChild(el('b',null,k+' из '+fields.size));
+  const bytes=new TextEncoder().encode(JSON.stringify(d)).length;
+  const w=document.getElementById('banner');
+  if(bytes>LIMIT){w.hidden=false;w.textContent='Ответы слишком длинные для отправки — сократите, пожалуйста ('+bytes+' из '+LIMIT+').'}
+  else w.hidden=true;
+  return bytes<=LIMIT;
+}
+const LS='answers_'+ROLL;
+try{const d=JSON.parse(localStorage.getItem(LS)||'{}');for(const [id,v] of Object.entries(d)){const f=fields.get(id);if(f&&!f.el.value)f.el.value=v}}catch(e){}
+for (const [,f] of fields) f.el.addEventListener('input',()=>{try{localStorage.setItem(LS,JSON.stringify(collect().a))}catch(e){};setStatus()});
+function submit(){
+  if(!setStatus()) return;
+  const d=collect();const w=document.getElementById('banner');
+  if(!Object.keys(d.a).length){w.hidden=false;w.textContent='Заполните хотя бы один ответ.';return}
+  if(tg){tg.sendData(JSON.stringify(d));return}
+  w.hidden=false;w.textContent='Проверка вне Телеграма — боту ушло бы: '+JSON.stringify(d);
+}
+document.getElementById('sendBtn').addEventListener('click',submit);
+if(tg){tg.ready();tg.expand();tg.MainButton.setText('Готово');tg.MainButton.show();tg.MainButton.onClick(submit);
+  document.getElementById('sendbar').hidden=true}
+setStatus();
+</script>
